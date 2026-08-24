@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: theme("colors.inksoft");
+  }
+  .card {
+    background: theme("colors.surface");
+    border: 1px solid theme("colors.line");
+    border-radius: theme("borderRadius.card");
+    box-shadow: 0 1px 2px rgba(20, 24, 20, 0.06), 0 8px 24px -12px rgba(20, 24, 20, 0.18);
+  }
+  .input {
+    width: 100%;
+    font-size: 16px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    border: 1.5px solid theme("colors.line");
+    background: theme("colors.surface");
+    color: theme("colors.ink");
+  }
+  .input:focus {
+    outline: 2px solid theme("colors.accent.DEFAULT");
+    outline-offset: 1px;
+    border-color: theme("colors.accent.DEFAULT");
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-dot { animation: none; }
+}
+
+/* Ficha imprimible A4 */
+@media print {
+  body * { visibility: hidden; }
+  #ficha-print, #ficha-print * { visibility: visible; }
+  #ficha-print {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  @page { size: A4; margin: 14mm; }
+}
